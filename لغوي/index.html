@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لُغَتي | تبادل اللغات</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f5f7f2;
+  color: #19352b;
+}
+header {
+  background: white;
+  padding: 20px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dce5db;
+}
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: #185b43;
+}
+nav {
+  display: flex;
+  gap: 12px;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+}
+nav button {
+  background: #eaf2e8;
+  color: #185b43;
+}
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 28px 20px;
+}
+.hero {
+  background: linear-gradient(120deg, #267656, #104735);
+  color: white;
+  border-radius: 28px;
+  padding: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 60px);
+  line-height: 1.4;
+  margin: 12px 0;
+}
+.hero p {
+  color: #d6e9dd;
+  line-height: 1.9;
+}
+.label {
+  color: #d7ed99;
+  font-size: 14px;
+}
+.primary {
+  background: #d7ed99;
+  color: #173c29;
+  font-weight: bold;
+}
+.globe {
+  font-size: clamp(75px, 15vw, 180px);
+  padding: 10px;
+}
+h2 {
+  margin: 30px 0 18px;
+}
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+input, select {
+  font: inherit;
+  padding: 13px;
+  border: 1px solid #dce5db;
+  border-radius: 12px;
+  background: white;
+}
+#search {
+  flex: 1;
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: white;
+  border: 1px solid #dce5db;
+  padding: 22px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px #19352b08;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  color: #185b43;
+  background: #e0edda;
+}
+h3 {
+  margin: 0 0 6px;
+}
+.muted {
+  color: #68796f;
+  font-size: 13px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+.tag {
+  background: #e8f2e4;
+  color: #29583b;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.card p {
+  line-height: 1.8;
+  color: #52645a;
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #edf0ea;
+  padding-top: 14px;
+}
+.contact {
+  background: #185b43;
+  color: white;
+}
+.favorite {
+  background: #f0f4ed;
+  color: #185b43;
+}
+.online {
+  color: #26834e;
+  font-size: 12px;
+  margin: 12px 0;
+}
+dialog {
+  border: 1px solid #dce5db;
+  border-radius: 20px;
+  width: min(430px, 94vw);
+  color: #19352b;
+}
+dialog::backdrop {
+  background: #102d2466;
+}
+#history {
+  min-height: 160px;
+  max-height: 300px;
+  overflow: auto;
+}
+.msg {
+  background: #e8f2e4;
+  padding: 10px;
+  border-radius: 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+form {
+  display: flex;
+  gap: 8px;
+}
+form input {
+  flex: 1;
+  min-width: 0;
+}
+@media(max-width: 850px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media(max-width: 600px) {
+  header, .filters {
+    flex-wrap: wrap;
+  }
+  nav {
+    gap: 5px;
+  }
+  nav button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .hero {
+    padding: 24px;
+  }
+  .globe {
+    display: none;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">◈ لُغَتي</div>
+  <nav>
+    <button onclick="showPage('discover')">اكتشف</button>
+    <button onclick="showPage('saved')">المفضلة</button>
+    <button onclick="showPage('messages')">الرسائل</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div>
+      <div class="label">✦ مجتمع تبادل اللغات</div>
+      <h1>تعلّم لغة،<br>واكتشف العالم.</h1>
+      <p>تواصل مع أشخاص من حول العالم وتمرّن على المحادثة بلغات جديدة.</p>
+      <button class="primary" onclick="document.getElementById('partners').scrollIntoView({behavior:'smooth'})">
+        اكتشف الشركاء ←
+      </button>
+    </div>
+    <div class="globe">🌍</div>
+  </section>
+
+  <section id="partners">
+    <h2 id="title">شركاء مقترحون</h2>
+
+    <div class="filters" id="filters">
+      <input id="search" placeholder="ابحث عن اسم أو لغة">
+      <select id="language">
+        <option value="">كل اللغات</option>
+        <option>الإنجليزية</option>
+        <option>الإسبانية</option>
+        <option>الفرنسية</option>
+        <option>اليابانية</option>
+        <option>الألمانية</option>
+      </select>
+    </div>
+
+    <div id="cards" class="grid"></div>
+  </section>
+</main>
+
+<dialog id="chat">
+  <h3 id="chatName"></h3>
+  <button class="favorite" onclick="chat.close()">إغلاق</button>
+  <div id="history"></div>
+  <form id="sendForm">
+    <input id="message" placeholder="اكتب رسالتك..." required>
+    <button class="primary">إرسال</button>
+  </form>
+</dialog>
+
+<script>
+const people = [
+  {
+    name: "ليلى مارتينيز",
+    city: "مدريد 🇪🇸",
+    language: "الإسبانية",
+    learning: "العربية",
+    bio: "أحب السفر والثقافة العربية."
+  },
+  {
+    name: "جيمس ويلسون",
+    city: "لندن 🇬🇧",
+    language: "الإنجليزية",
+    learning: "العربية",
+    bio: "أحب الكتب وأساعدك في ممارسة الإنجليزية."
+  },
+  {
+    name: "كاميل دوبوا",
+    city: "باريس 🇫🇷",
+    language: "الفرنسية",
+    learning: "الإنجليزية",
+    bio: "مهتمة بالفن والأفلام وتبادل اللغات."
+  },
+  {
+    name: "هارو تاناكا",
+    city: "طوكيو 🇯🇵",
+    language: "اليابانية",
+    learning: "العربية",
+    bio: "أحب التصوير والتعرف على ثقافات جديدة."
+  },
+  {
+    name: "صوفيا غارسيا",
+    city: "برشلونة 🇪🇸",
+    language: "الإسبانية",
+    learning: "الإنجليزية",
+    bio: "لنمارس المحادثة ونتعلم كلمات جديدة."
+  },
+  {
+    name: "فيليكس فاغنر",
+    city: "برلين 🇩🇪",
+    language: "الألمانية",
+    learning: "العربية",
+    bio: "مهتم بالتقنية والسفر وتعلّم العربية."
+  }
+];
+
+const $ = id => document.getElementById(id);
+let saved = JSON.parse(localStorage.getItem("saved") || "[]");
+let chats = JSON.parse(localStorage.getItem("chats") || "{}");
+let page = "discover";
+let current = null;
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+function showPage(p) {
+  page = p;
+  $("hero").style.display = p === "discover" ? "flex" : "none";
+  $("filters").style.display = p === "discover" ? "flex" : "none";
+
+  $("title").textContent = {
+    discover: "شركاء مقترحون",
+    saved: "المفضلة",
+    messages: "الرسائل"
+  }[p];
+
+  render();
+}
+
+function toggleSave(i) {
+  saved = saved.includes(i)
+    ? saved.filter(n => n !== i)
+    : [...saved, i];
+
+  localStorage.setItem("saved", JSON.stringify(saved));
+  render();
+}
+
+function render() {
+  const query = $("search").value.trim().toLowerCase();
+  const language = $("language").value;
+
+  if (page === "messages") {
+    const ids = Object.keys(chats);
+    $("cards").innerHTML = ids.map(i => `
+      <article class="card">
+        <h3>${people[i].name}</h3>
+        <p>${escapeHTML(chats[i].at(-1) || "")}</p>
+        <button class="contact" onclick="openChat(${i})">
+          فتح المحادثة
+        </button>
+      </article>
+    `).join("") || "<p>لا توجد محادثات بعد.</p>";
+    return;
+  }
+
+  const list = people
+    .map((person, i) => ({person, i}))
+    .filter(({person, i}) => {
+      if (page === "saved") return saved.includes(i);
+
+      return (!query ||
+        Object.values(person).join(" ").toLowerCase().includes(query))
+        && (!language || person.language === language);
+    });
+
+  $("cards").innerHTML = list.map(({person: p, i}) => `
+    <article class="card">
+      <div class="person">
+        <div class="avatar">${p.name[0]}</div>
+        <div>
+          <h3>${p.name}</h3>
+          <div class="muted">${p.city}</div>
+        </div>
+      </div>
+
+      <div class="tags">
+        <span class="tag">يتحدث ${p.language}</span>
+        <span class="tag">يتعلم ${p.learning}</span>
+      </div>
+
+      <p>${p.bio}</p>
+
+      <div class="actions">
+        <button class="contact" onclick="openChat(${i})">
+          مراسلة ←
+        </button>
+        <button class="favorite" onclick="toggleSave(${i})">
+          ${saved.includes(i) ? "♥" : "♡"}
+        </button>
+      </div>
+    </article>
+  `).join("") || "<p>لا توجد نتائج.</p>";
+}
+
+function openChat(i) {
+  current = i;
+  $("chatName").textContent = people[i].name;
+  renderHistory();
+  $("chat").showModal();
+}
+
+function renderHistory() {
+  $("history").innerHTML = (chats[current] || [])
+    .map(m => `<div class="msg">${escapeHTML(m)}</div>`)
+    .join("");
+}
+
+$("sendForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const message = $("message").value.trim();
+  if (!message) return;
+
+  (chats[current] ??= []).push(message);
+  localStorage.setItem("chats", JSON.stringify(chats));
+  $("message").value = "";
+  renderHistory();
+  render();
+});
+
+$("search").addEventListener("input", render);
+$("language").addEventListener("change", render);
+
+render();
+</script>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+
+// مثال لتجربة غرفة مشتركة بين نافذتين
+const room = "demo-room";
+
+socket.on("connect", () => socket.emit("join", room));
+
+socket.on("message", ({ text }) => {
+  const el = document.createElement("div");
+  el.className = "msg";
+  el.textContent = text;
+  document.getElementById("history").appendChild(el);
+});
+
+document.getElementById("sendForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const input = document.getElementById("message");
+  const text = input.value.trim();
+
+  if (text) {
+    socket.emit("message", { room, text });
+  }
+}, true);
+</script>
+</body>
